@@ -59,6 +59,12 @@ criteria = "network-parser-reviewed"
 version = "1.3.2"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed the manifest and complete production macro expansion and attribute filtering. Generated values contain a caller-selected integer; checked from_bits rejects unknown bits, truncate masks them, and remove uses bit-clear while toggle uses XOR. The unsafe constructor preserves bits and requires the caller's documented validity invariant. There is no byte decoder, allocation, filesystem or process access. This same-version package was already locked with a safe-to-deploy exemption; its newly inherited network criterion is evaluated for the current native composition, where the optional embedded logging edge is not selected. This is automated source review, not application authorization or optional-feature execution evidence."
 
+[[audits.block-buffer]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+version = "0.12.1"
+notes = "Reviewed the fixed-size input block split, the initialized-prefix bounds and the length padding used by SQLx SHA-2. Its reset guard restores the buffer invariant across compression. The selected SQLx paths hash migration text, query text and test identifiers."
+
 [[audits.byteorder]]
 who = "Codex (automated single-owner source review)"
 criteria = "network-parser-reviewed"
@@ -83,11 +89,23 @@ criteria = "safe-to-deploy"
 version = "0.1.1"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the macro selector and target overrides. It chooses fixed 32/64-bit arithmetic backends at compile time, including the explicit wasm32 promotion to 64-bit arithmetic; no runtime feature input, entropy or key material is involved. Governed builds do not supply a cpubits override. Native and wasm32 identity checks exercise the selected configurations. This does not qualify unsupported 16-bit or arbitrary overridden configurations. This is automated single-owner source review, not an independent full-crate audit."
 
+[[audits.cpufeatures]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+version = "0.3.0"
+notes = "Reviewed the OS and CPU feature landing points for the selected SHA-2 backends and the cached boolean detection. This consumer selects the tested Lib backend version with the same archive checksum and builds without a custom CPU-feature override."
+
 [[audits.crypto-bigint]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
 criteria = "safe-to-deploy"
 version = "0.7.6"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the selected fixed-width comparison, limb subtraction/word primitives, fixed safegcd inversion and its constant-time versus explicitly variable-time entry points, plus the 0.7.6 correction scope. Comparison scans the public limb count; subtraction delegates to ctutils borrow primitives; fixed inversion runs a precision-derived iteration count and returns invertibility through CtOption. The release removes the affected 0.5.5/0.7.5 selections identified by RUSTSEC-2026-0387. Identity admits public points only; retained X448 remains behind its existing adapter and independent RFC7748 vectors. This focused use review is not a complete review of the 0.5-to-0.7 rewrite, arbitrary dynamic integers, all arithmetic methods or generated-code timing proof. This is automated single-owner source review, not an independent full-crate audit."
+
+[[audits.crypto-bigint]]
+who = "Codex (same-owner registry source review)"
+criteria = "safe-to-deploy"
+delta = "0.7.6 -> 0.7.11"
+notes = "Reviewed the same registry SHA-256 914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82 and applicable source delta as the Lib owner. The shared fixed-width identity and signing composition uses the reviewed carry, borrow, comparison and inversion paths."
 
 [[audits.crypto-common]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
@@ -100,6 +118,12 @@ who = "Codex (same-owner reuse of published RDP050 source review)"
 criteria = "safe-to-deploy"
 version = "0.4.5"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the complete 0.4.4 -> 0.4.5 Rust/manifest delta. Comparison helpers preserve bitwise predicates, borrow subtraction uses a full-width black_box barrier, and leading/trailing-zero operations use advertised native instructions or a fixed-stage fallback. Architecture workarounds are explicitly gated; addition and subtraction return Choice carry/borrow predicates. Boundary and differential regressions are present upstream. The selected identity path processes public values; no compiler-output constant-time proof or unexecuted architecture/runtime claim is made. This is automated single-owner source review, not an independent full-crate audit."
+
+[[audits.ctutils]]
+who = "Codex (same-owner registry source review)"
+criteria = "safe-to-deploy"
+delta = "0.4.5 -> 0.4.8"
+notes = "Reviewed the same registry SHA-256 261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f and applicable source delta as the Lib owner. The locked arithmetic and SEC1 paths use the reviewed masked predicates and width-specific comparisons."
 
 [[audits.defmt]]
 who = "Codex (automated single-owner source review)"
@@ -131,6 +155,12 @@ criteria = "safe-to-deploy"
 version = "0.8.2"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the feature boundary, Reader completion and SliceReader construction, nested limits, checked cursor advancement and failed-state handling. These bounds reject incomplete/trailing input rather than returning partial documents. Identity passes SEC1 point bytes and invokes no DER/private-key decoder; this same-version dependency criterion is scoped to that inactive decoding surface in the identity composition. It does not qualify arbitrary recursive documents, BER mode, encrypted keys or all workspace consumers. This is automated single-owner source review, not an independent full-crate audit."
 
+[[audits.digest]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+version = "0.11.3"
+notes = "Reviewed the fixed-output update and finalization traits and the selected buffered wrapper. The output width is carried by the Rust array type. The selected SQLx paths hash migration text, query text and test identifiers."
+
 [[audits.elliptic-curve]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
 criteria = "safe-to-deploy"
@@ -148,6 +178,12 @@ who = "Codex (same-owner reuse of published RDP050 source review)"
 criteria = "safe-to-deploy"
 version = "0.14.0"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the no_std/forbid-unsafe feature boundary and field trait definitions, random generation/error propagation, CtOption inversion/square-root contracts and constant-time versus variable-time method distinctions. Concrete curve implementations own arithmetic; identity's checked parser selects the reviewed k256 field implementation and calls no random sampler. This same-version dependency review does not certify arbitrary third-party Field implementations, derive-generated fields or every exponentiation caller. This is automated single-owner source review, not an independent full-crate audit."
+
+[[audits.form_urlencoded]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "1.2.2 -> 1.2.3"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the released archive checksum and Rust production delta. URL form serialization clamps the caller's suffix offset to the current buffer length. The parsing and decoding paths retain their existing behavior. The review covers the selected URL parser and serializer use."
 
 [[audits.group]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
@@ -185,6 +221,12 @@ criteria = "safe-to-deploy"
 version = "0.14.0"
 notes = "Reused exact published Lib e55c1749902811732167a2ce5c099e22e964624f source review for the identical registry version/checksum and the same identity public-point parser composition. Provider crypto-reviewed implies the required safe-to-deploy criterion. Original use restrictions remain binding; this is not a second independent audit. Reviewed the arithmetic-only manifest selection, checked SEC1/public-key route, affine decompression and the selected field parsing, normalization, fixed square-root addition chain and 5x52 multiplication/reduction. Decoding rejects noncanonical field elements, verifies the square root, chooses the encoded parity and rejects the identity through PublicKey. Identity supplies only 32 public x-coordinate bytes with a fixed even compressed prefix; no private scalar, signer, ECDSA, Schnorr, entropy acquisition or PKCS8 API is introduced. Native/no_std/wasm checks and independent valid/invalid field-boundary vectors pass. This focused review does not certify all of k256 0.14, secret scalar multiplication or every architecture backend. This is automated single-owner source review, not an independent full-crate audit."
 
+[[audits.libsqlite3-sys]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.37.0 -> 0.40.0"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the registry archive, manifest, build-script selection, Rust wrapper and the selected bundled SQLite 3.54.1 provenance. The driver compiles one bundled SQLite library from its archive and uses the corresponding generated bindings. Lib selects the ordinary SQLite feature. Farm's separately qualified encrypted build selects SQLCipher from its own exact source archive. This review inherits the baseline vet exemption and covers the selected build and FFI boundary. Independent C amalgamation review and consumer encryption qualification are separate."
+
 [[audits.lru]]
 who = "Codex (automated single-owner source review)"
 criteria = "network-parser-reviewed"
@@ -202,6 +244,12 @@ who = "Codex (automated single-owner source review)"
 criteria = "network-parser-reviewed"
 version = "0.2.0"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed both complete production modules and the manifest. The no_std error container and declarative macros construct typed kinds and optional boxed sources; they do not decode network input, invoke processes, access files or use unsafe code. Allocating construction caches the source Display text and Debug exposes the source, so this dependency supplies neither redaction nor an independent allocation limit. The native adapter maps upstream causes into its existing typed public errors, with ingress bounded before parsing. This is automated source review for that use, not a secret-handling or unrestricted-error-formatting claim."
+
+[[audits.pin-project-lite]]
+who = "Codex (same-owner registry source review)"
+criteria = "safe-to-deploy"
+delta = "0.2.17 -> 0.2.19"
+notes = "Reviewed the same registry SHA-256 f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe and applicable source delta as the Lib owner. The selected Tokio, futures and tracing paths use the reviewed generated Drop and Unpin checks; conflicting implementations are rejected at build time."
 
 [[audits.primefield]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
@@ -233,6 +281,12 @@ criteria = "network-parser-reviewed"
 version = "0.10.1"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed the TryRng/Rng and crypto-marker trait interfaces, dereference forwarding, complete UnwrapErr adapter and integer/byte conversion helpers used by SysRng. These interfaces own no network decoder or variable-length packet queue; they forward bounded caller buffers and propagate fallible completion. The explicit UnwrapErr conversion panics on provider errors, and a crypto marker alone proves no algorithm properties. The selected native SDK supplies fixed-size arrays and trusted sampling bounds. This focused automated source review does not qualify optional block/seed generators, arbitrary provider implementations or secret generation policy."
 
+[[audits.rustix]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "1.1.4 -> 1.1.6"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the archive identity, manifest, extended-attribute fix, and selected file descriptor and owner checks in the libc and Linux backends. The fix separates metadata size queries from results backed by initialized bytes. Lib's callers still enforce descriptor-relative access, no-follow, owner and mode rules. This review inherits the 1.1.4 vet baseline and covers the current native storage use."
+
 [[audits.sec1]]
 who = "Codex (same-owner reuse of published RDP050 source review)"
 criteria = "safe-to-deploy"
@@ -244,6 +298,42 @@ who = "Codex (automated single-owner source review)"
 criteria = "network-parser-reviewed"
 delta = "0.29.1 -> 0.30.0"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed the complete published Rust release delta and manifest. Fixed-array key/signature constructors reject incorrect slice lengths before FFI; recovery IDs become a closed checked enum. Schnorr signing and verification now pass an explicit message slice length through the existing C backend, and the admitted Nostr path supplies a fixed 32-byte event digest. Secret Debug output remains hidden or an explicit feature-gated fingerprint, and removed no-context parsing paths no longer panic unconditionally. The resolved secp256k1-sys 0.10.1 source is unchanged. This automated delta review inherits the existing 0.29.1 network-parser exemption and does not claim a fresh C/cryptographic algorithm audit, arbitrary-message signing policy, or another platform's runtime qualification."
+
+[[audits.sha2]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+version = "0.11.3"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the manifest, fixed-size digest wrappers, SHA-256 and SHA-384 buffering/finalization, and software fallback and CPU-feature dispatch boundaries. The selected SQLx uses hash source-controlled migration and query text. This scope leaves the separate SHA-2 0.10.9 secret-handling criteria intact and covers no new secret operation or custom architecture override."
+
+[[audits.sqlx]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.9.0 -> 0.9.1"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the registry manifest, unchanged SQLite facade code and the query macro documentation changes. The facade still delegates the selected bundled SQLite feature to the SQLite driver and keeps default features disabled in Lib. This owner review inherits the 0.9.0 vet baseline."
+
+[[audits.sqlx-core]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.9.0 -> 0.9.1"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the selected SQLite core deltas, including idle-count publication, saturating subtraction, bounded maintenance, and the change in migration filename admission. Pool limits still bound maintenance, and Lib supplies an explicit governed migration catalogue. This owner review inherits the 0.9.0 vet baseline."
+
+[[audits.sqlx-macros]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.9.0 -> 0.9.1"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Compared the published manifests and proc macro entry points. The production entry point sources are unchanged and the manifest delegates to the matching SQLx 0.9.1 core crates. This owner review inherits the 0.9.0 vet baseline."
+
+[[audits.sqlx-macros-core]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.9.0 -> 0.9.1"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the selected derive attribute checks, the SQLite no-op description hook, compile-time query environment and cache handling, and build-time SHA-256 input routing. The selected features work from governed project and build inputs. This owner review inherits the 0.9.0 vet baseline."
+
+[[audits.sqlx-sqlite]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "0.9.0 -> 0.9.1"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the selected SQLite binding range, transaction depth reconciliation, cached statement invalidation, read-only row counts and connection initialization. The selected graph uses the bundled driver. Native transaction and lifecycle tests exercise the changed driver paths. This owner review inherits the 0.9.0 vet baseline."
 
 [[audits.tokio-happy-eyeballs]]
 who = "Codex (automated single-owner source review)"
@@ -274,6 +364,12 @@ who = "Codex (automated single-owner source review)"
 criteria = "network-parser-reviewed"
 version = "0.3.1"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed all production source, feature gates and manifest: native std time uses a OnceLock monotonic origin and explicit wall-clock conversion; checked arithmetic returns Option and duration subtraction saturates, while duration operators can panic on overflow/underflow. There is no network parser or variable-sized input allocation. Native SDK connection durations come from validated adapter configuration, and packet timestamps do not supply Instant arithmetic. The no_std/WASM provider is a separately linked Sync static and is not admitted as the Radroots browser clock. This automated native-use source review is not independent audit, arbitrary-duration panic freedom or browser/no_std runtime qualification."
+
+[[audits.url]]
+who = "Codex (automated single-owner source review)"
+criteria = "safe-to-deploy"
+delta = "2.5.8 -> 2.5.9"
+notes = "Same-owner source review reused from Lib 5ed5d8d28063a5693b3bbfe02c102fc0b381255b at the identical registry archive. Reviewed the released archive checksum and all changed production parser and origin paths. Origin admission bounds the inner scheme. Path normalization searches within the path, and the port and encoding changes retain explicit validation. Radroots applies its existing scheme, host and credential controls to the normalized relay and Blossom URLs. The review covers that selected network composition."
 
 [[audits.web-time]]
 who = "Codex (automated single-owner source review)"

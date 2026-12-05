@@ -26,7 +26,7 @@ checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
 dependencies = [
  "cfg-if",
  "cipher",
- "cpufeatures",
+ "cpufeatures 0.2.17",
 ]
 
 [[package]]
@@ -300,6 +300,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "block-buffer"
+version = "0.12.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "block-padding"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -371,7 +380,7 @@ checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
 dependencies = [
  "cfg-if",
  "cipher",
- "cpufeatures",
+ "cpufeatures 0.2.17",
 ]
 
 [[package]]
@@ -481,6 +490,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cpufeatures"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b2a41393f66f16b0823bb79094d54ac5fbd34ab292ddafb9a0456ac9f87d201"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "crc"
 version = "3.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -521,9 +539,9 @@ checksum = "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
 
 [[package]]
 name = "crypto-bigint"
-version = "0.7.6"
+version = "0.7.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6bb08299a6046833a879ace115697f12fd2bd6c8d3e93c909ffc9e0738e7cae0"
+checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
 dependencies = [
  "cpubits",
  "ctutils",
@@ -557,9 +575,9 @@ dependencies = [
 
 [[package]]
 name = "ctutils"
-version = "0.4.5"
+version = "0.4.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38d28fb6aa7dd680b3ffd1a3e64e115c177bdba63c0ae7f9cd48129ff05c4fa0"
+checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
 dependencies = [
  "cmov",
  "subtle",
@@ -627,9 +645,19 @@ version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
- "block-buffer",
+ "block-buffer 0.10.4",
  "crypto-common 0.1.7",
  "subtle",
+]
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+dependencies = [
+ "block-buffer 0.12.1",
+ "crypto-common 0.2.2",
 ]
 
 [[package]]
@@ -813,9 +841,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 dependencies = [
  "percent-encoding",
 ]
@@ -1110,7 +1138,7 @@ version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
 dependencies = [
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -1471,9 +1499,9 @@ checksum = "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.37.0"
+version = "0.40.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1f111c8c41e7c61a49cd34e44c7619462967221a6443b0ec299e0ac30cfb9b1"
+checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
 dependencies = [
  "cc",
  "pkg-config",
@@ -1578,7 +1606,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "sqlx",
  "tempfile",
  "tokio",
@@ -1596,7 +1624,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "tar",
  "tempfile",
  "toml",
@@ -1852,7 +1880,7 @@ version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8ed6a7761f76e3b9f92dfb0a60a6a6477c61024b775147ff0973a02653abaf2"
 dependencies = [
- "digest",
+ "digest 0.10.7",
  "hmac",
 ]
 
@@ -1864,9 +1892,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"
@@ -1880,7 +1908,7 @@ version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8159bd90725d2df49889a078b54f4f79e87f1f8a8444194cdca81d38f5393abf"
 dependencies = [
- "cpufeatures",
+ "cpufeatures 0.2.17",
  "opaque-debug",
  "universal-hash",
 ]
@@ -1971,11 +1999,11 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 [[package]]
 name = "radroots_blossom"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "mediatype",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "unicode-general-category",
  "url",
 ]
@@ -1983,7 +2011,7 @@ dependencies = [
 [[package]]
 name = "radroots_core"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "rust_decimal",
  "serde",
@@ -1992,7 +2020,7 @@ dependencies = [
 [[package]]
 name = "radroots_domain"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "jiff-tzdb",
  "radroots_identity",
@@ -2002,7 +2030,7 @@ dependencies = [
 [[package]]
 name = "radroots_event"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "hex",
  "jiff-tzdb",
@@ -2012,7 +2040,7 @@ dependencies = [
  "radroots_protocol",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "unicode-general-category",
  "url",
 ]
@@ -2020,7 +2048,7 @@ dependencies = [
 [[package]]
 name = "radroots_event_codec"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "hex",
  "radroots_blossom",
@@ -2031,13 +2059,13 @@ dependencies = [
  "secp256k1 0.29.1",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
 ]
 
 [[package]]
 name = "radroots_identity"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "k256",
  "serde",
@@ -2047,7 +2075,7 @@ dependencies = [
 [[package]]
 name = "radroots_nostr"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "nostr 0.44.7",
  "radroots_event",
@@ -2062,7 +2090,7 @@ dependencies = [
 [[package]]
 name = "radroots_nostr_connect"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "nostr 0.44.7",
  "radroots_event",
@@ -2078,18 +2106,18 @@ dependencies = [
 [[package]]
 name = "radroots_protocol"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "radroots_identity",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "zeroize",
 ]
 
 [[package]]
 name = "radroots_runtime_paths"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "rustix",
  "serde",
@@ -2099,11 +2127,11 @@ dependencies = [
 [[package]]
 name = "radroots_secrets"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "chacha20poly1305",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "subtle",
  "zeroize",
 ]
@@ -2111,7 +2139,7 @@ dependencies = [
 [[package]]
 name = "radroots_service_host"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "bytes",
  "fs2",
@@ -2132,7 +2160,7 @@ dependencies = [
 [[package]]
 name = "radroots_service_sqlite"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "fs2",
  "futures",
@@ -2142,7 +2170,7 @@ dependencies = [
  "rustix",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "sqlx",
  "tokio",
 ]
@@ -2150,7 +2178,7 @@ dependencies = [
 [[package]]
 name = "radroots_storage"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "radroots_domain",
  "radroots_event",
@@ -2158,14 +2186,14 @@ dependencies = [
  "radroots_protocol",
  "radroots_trade",
  "radroots_transport",
- "sha2",
+ "sha2 0.10.9",
  "zeroize",
 ]
 
 [[package]]
 name = "radroots_trade"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "radroots_core",
  "radroots_event",
@@ -2175,18 +2203,18 @@ dependencies = [
 [[package]]
 name = "radroots_transport"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "radroots_event",
  "radroots_identity",
  "radroots_protocol",
- "sha2",
+ "sha2 0.10.9",
 ]
 
 [[package]]
 name = "radroots_transport_nostr"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "async-utility",
  "async-wsocket",
@@ -2198,7 +2226,7 @@ dependencies = [
  "radroots_protocol",
  "radroots_transport",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "tokio",
  "url",
  "wasm-bindgen-futures",
@@ -2208,7 +2236,7 @@ dependencies = [
 [[package]]
 name = "radroots_transport_nostr_native"
 version = "0.1.0-alpha"
-source = "git+https://github.com/radrootslabs/lib?rev=e55c1749902811732167a2ce5c099e22e964624f#e55c1749902811732167a2ce5c099e22e964624f"
+source = "git+https://github.com/radrootslabs/lib?rev=55e519731aca3e6fcb573e75b20961c34256befc#55e519731aca3e6fcb573e75b20961c34256befc"
 dependencies = [
  "futures",
  "radroots_transport",
@@ -2399,9 +2427,9 @@ dependencies = [
 
 [[package]]
 name = "rustix"
-version = "1.1.4"
+version = "1.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
 dependencies = [
  "bitflags 2.11.0",
  "errno",
@@ -2474,7 +2502,7 @@ dependencies = [
  "password-hash",
  "pbkdf2",
  "salsa20",
- "sha2",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -2587,8 +2615,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
 dependencies = [
  "cfg-if",
- "cpufeatures",
- "digest",
+ "cpufeatures 0.2.17",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -2598,8 +2626,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
 dependencies = [
  "cfg-if",
- "cpufeatures",
- "digest",
+ "cpufeatures 0.2.17",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.0",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -2657,9 +2696,9 @@ dependencies = [
 
 [[package]]
 name = "sqlx"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "378620ccc25c62c89d8be1c819e76a88d59bdcc3304733330788948e619bfd71"
+checksum = "edb1dddfbdfe5fb99dba0541a87b2edb8adbd59e45815db22d32d4fbbb8813dd"
 dependencies = [
  "sqlx-core",
  "sqlx-macros",
@@ -2668,9 +2707,9 @@ dependencies = [
 
 [[package]]
 name = "sqlx-core"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05b44e85bf579a8eeb4ceaa77a3a523baf2bf0e9bac7e40f405d537b5d2d5ccb"
+checksum = "c08f9787cc5aff062567dea2205f8ae37a617b04342633ab4f74944858ea6072"
 dependencies = [
  "base64",
  "bytes",
@@ -2690,7 +2729,7 @@ dependencies = [
  "memchr",
  "percent-encoding",
  "serde",
- "sha2",
+ "sha2 0.11.3",
  "smallvec",
  "thiserror 2.0.18",
  "tokio",
@@ -2701,9 +2740,9 @@ dependencies = [
 
 [[package]]
 name = "sqlx-macros"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd2b84f2bc39a5705ef27ec785a11c934a41bbd4a24941e257927cddc26b60bf"
+checksum = "bf62c58a1e7fd6031ee684eee21d07572f5aebe71c273a01ae4f04eeeba47c47"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2714,9 +2753,9 @@ dependencies = [
 
 [[package]]
 name = "sqlx-macros-core"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb8d96de5fdc85a5c4ec813432b523ec637e80ba98f046555f75f7908ddac7c3"
+checksum = "c1ff75c9d609ac84aa8a3e0d92b5c0c54bf541a7f70db492fb40c9a4bea792c8"
 dependencies = [
  "cfg-if",
  "dotenvy",
@@ -2727,7 +2766,7 @@ dependencies = [
  "quote",
  "serde",
  "serde_json",
- "sha2",
+ "sha2 0.11.3",
  "sqlx-core",
  "sqlx-sqlite",
  "syn 2.0.117",
@@ -2737,9 +2776,9 @@ dependencies = [
 
 [[package]]
 name = "sqlx-sqlite"
-version = "0.9.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "488e99c397a62007e4229aec669a179816339afc6d2620ca6fa420dbee2e982c"
+checksum = "88b6b78a34ddcb1db4046d462db8f79cee811019d7297b99fca8fac5de26672e"
 dependencies = [
  "atoi",
  "flume",
@@ -3181,9 +3220,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 
 [[package]]
 name = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 dependencies = [
  "form_urlencoded",
  "idna 1.1.0",
