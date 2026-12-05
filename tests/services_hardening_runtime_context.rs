@@ -288,7 +288,7 @@ fn unsupported_profile_platform_and_diagnostics_fail_safely() {
 #[test]
 fn shared_runtime_paths_are_the_only_path_policy_and_identity_authority() {
     assert!(MANIFEST.contains(
-        "radroots_runtime_paths = { git = \"https://github.com/radrootslabs/lib\", rev = \"55e519731aca3e6fcb573e75b20961c34256befc\", version = \"=0.1.0-alpha\" }"
+        "radroots_runtime_paths = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\" }"
     ));
     assert!(LIB_SOURCE.contains("mod runtime_context;"));
     assert!(!LIB_SOURCE.contains("pub mod runtime_context;"));
