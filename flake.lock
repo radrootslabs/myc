@@ -45,17 +45,17 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796507862,
-        "narHash": "sha256-7UfhsNTIxMnstXCsV4NU8T9mcQDLWFZwqkGM1CenfWQ=",
+        "lastModified": 1796913798,
+        "narHash": "sha256-CgEGHXGFIk4Cbxkut9YyQHXEnmX+JxmMcBmYO9VawA8=",
         "owner": "radrootslabs",
         "repo": "lib",
-        "rev": "05195328a9c6418704f72d8a9e490db2a7deac2f",
+        "rev": "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1",
         "type": "github"
       },
       "original": {
         "owner": "radrootslabs",
         "repo": "lib",
-        "rev": "05195328a9c6418704f72d8a9e490db2a7deac2f",
+        "rev": "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1",
         "type": "github"
       }
     },

@@ -17,7 +17,7 @@ const FLAKE_LOCK: &str = include_str!("../flake.lock");
 const CARGO_CONFIG: &str = include_str!("../.cargo/config.toml");
 const SYSTEMD_UNIT: &str = include_str!("../packaging/systemd/myc@.service");
 
-const LIB_REVISION: &str = "05195328a9c6418704f72d8a9e490db2a7deac2f";
+const LIB_REVISION: &str = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1";
 const LIB_REPOSITORY: &str = "https://github.com/radrootslabs/lib";
 
 #[test]
@@ -274,7 +274,7 @@ fn every_radroots_dependency_is_exactly_source_locked() {
 
     for required in [
         "lib = {",
-        "url = \"github:radrootslabs/lib/05195328a9c6418704f72d8a9e490db2a7deac2f\";",
+        "url = \"github:radrootslabs/lib/9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\";",
         "inputs.crane.follows = \"crane\";",
         "systems = lib.lib.supportedSystems;",
         "nixosModules.default",
@@ -300,8 +300,8 @@ fn every_radroots_dependency_is_exactly_source_locked() {
                 "treefmt-nix": "treefmt-nix"
             },
             "locked": {
-                "lastModified": 1796507862_u64,
-                "narHash": "sha256-7UfhsNTIxMnstXCsV4NU8T9mcQDLWFZwqkGM1CenfWQ=",
+                "lastModified": 1796913798_u64,
+                "narHash": "sha256-CgEGHXGFIk4Cbxkut9YyQHXEnmX+JxmMcBmYO9VawA8=",
                 "owner": "radrootslabs",
                 "repo": "lib",
                 "rev": LIB_REVISION,

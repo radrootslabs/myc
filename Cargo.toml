@@ -58,20 +58,20 @@ futures-executor = "0.3"
 hex = "0.4"
 jsonschema = { version = "0.48.1", default-features = false }
 nostr = { version = "0.44.2", features = ["nip04", "nip44", "nip46", "nip49"] }
-radroots_identity = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_nostr = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha", features = ["events"] }
-radroots_nostr_connect = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_event_codec = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha", features = ["json"] }
-radroots_runtime_paths = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_service_host = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_service_sqlite = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_secrets = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha", features = ["std"] }
-radroots_storage = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha", default-features = false }
-radroots_transport = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha", default-features = false }
-radroots_transport_nostr = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
-radroots_transport_nostr_native = { git = "https://github.com/radrootslabs/lib", rev = "05195328a9c6418704f72d8a9e490db2a7deac2f", version = "=0.1.0-alpha" }
+radroots_identity = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_nostr = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha", features = ["events"] }
+radroots_nostr_connect = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_event_codec = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha", features = ["json"] }
+radroots_runtime_paths = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_service_host = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_service_sqlite = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_secrets = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha", features = ["std"] }
+radroots_storage = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha", default-features = false }
+radroots_transport = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha", default-features = false }
+radroots_transport_nostr = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
+radroots_transport_nostr_native = { git = "https://github.com/radrootslabs/lib", rev = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1", version = "=0.1.0-alpha" }
 serde = { version = "1.0", features = ["derive"] }
-serde_json = { version = "1.0", features = ["raw_value"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
 sha2 = "0.10"
 sqlx = { version = "0.9.1", default-features = false, features = ["derive", "sqlite-bundled"] }
 rustix = { version = "1.1.6", features = ["fs", "process", "std"] }

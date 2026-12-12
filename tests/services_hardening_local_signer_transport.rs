@@ -84,7 +84,7 @@ fn machine_contract_freezes_the_complete_local_signer_transport() {
 #[test]
 fn implementation_uses_only_the_hardened_fixed_unix_admin_boundary() {
     for required in [
-        "radroots_service_host = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\"",
+        "radroots_service_host = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\"",
         "const MYC_LOCAL_SIGNER_ENDPOINT: &str = \"/v1/provider/operation\"",
         "radroots_service_host::AdminClient",
         ".mutate::<_, LocalSignerResponse>(",

@@ -2,12 +2,12 @@ schema = "radroots.service.source_lock.v4"
 contract_version = 4
 service = "myc"
 repository = "https://github.com/radrootslabs/lib"
-revision = "05195328a9c6418704f72d8a9e490db2a7deac2f"
+revision = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1"
 architecture = "radroots.crates.release.v2"
 workspace_catalog_sha256 = "424909855b2af1ffc8fa6bbfd5aa0e6d17642662c18212fef4660e71700fbfc8"
 version = "0.1.0-alpha"
-source_archive_sha256 = "1d23a5a2422ec5eba7737741201523f5e7ebf51438cc5bd5dfe4355f3dc97017"
-cargo_lock_sha256 = "4e28a50df783824f7850f6ba896efe18b5ed0e2591fb1c3ccf5f8353700b94cd"
+source_archive_sha256 = "223c3ab375c89c306fc6aa99720aadc4c87adeb97054475e7f5a3e5d697d528a"
+cargo_lock_sha256 = "5cb52d01f92f973c9a6f98d39850049ea5f82f00b435490ced264f71884d3743"
 rust_version = "1.99.0"
 host_feature_profile = "service-host"
 
@@ -33,12 +33,12 @@ trailer = "two_zero_blocks"
 
 [nix]
 material = "bound"
-lib_revision = "05195328a9c6418704f72d8a9e490db2a7deac2f"
+lib_revision = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1"
 supported_systems = ["aarch64-darwin", "x86_64-linux"]
 
 [nix.public_input_lock]
 path = "flake.lock"
-sha256 = "11ec4e4150ff54ec20fd3ea97a032c71450cc04a0329b4ae42f01dfb818d965d"
+sha256 = "77bb766d0138fc7a52a3f68a50c14dea79f7e362d4a8cb291a542bc49606a8ea"
 binding = "exact_regular_file_bytes"
 mutable_reference = "forbidden"
 lib_input = "lib"

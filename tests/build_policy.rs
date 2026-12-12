@@ -30,35 +30,35 @@ fn service_host_is_the_exact_default_feature_profile() {
 #[test]
 fn shared_runtime_paths_is_exactly_pinned_to_the_source_locked_lib() {
     assert!(MANIFEST.contains(
-        "radroots_runtime_paths = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\" }"
+        "radroots_runtime_paths = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\" }"
     ));
 }
 
 #[test]
 fn shared_identity_is_exactly_pinned_to_the_source_locked_lib() {
     assert!(MANIFEST.contains(
-        "radroots_identity = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\" }"
+        "radroots_identity = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\" }"
     ));
 }
 
 #[test]
 fn shared_service_host_is_exactly_pinned_to_the_source_locked_lib() {
     assert!(MANIFEST.contains(
-        "radroots_service_host = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\" }"
+        "radroots_service_host = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\" }"
     ));
 }
 
 #[test]
 fn shared_service_sqlite_is_exactly_pinned_to_the_source_locked_lib() {
     assert!(MANIFEST.contains(
-        "radroots_service_sqlite = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\" }"
+        "radroots_service_sqlite = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\" }"
     ));
 }
 
 #[test]
 fn shared_storage_evidence_is_exactly_pinned_to_the_source_locked_lib() {
     assert!(MANIFEST.contains(
-        "radroots_storage = { git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\", default-features = false }"
+        "radroots_storage = { git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\", default-features = false }"
     ));
 }
 
@@ -72,7 +72,7 @@ fn delivery_dependencies_are_exactly_source_locked() {
     ] {
         assert!(
             MANIFEST.contains(&format!(
-                "{dependency} = {{ git = \"https://github.com/radrootslabs/lib\", rev = \"05195328a9c6418704f72d8a9e490db2a7deac2f\", version = \"=0.1.0-alpha\""
+                "{dependency} = {{ git = \"https://github.com/radrootslabs/lib\", rev = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\", version = \"=0.1.0-alpha\""
             )),
             "{dependency} is not pinned to the exact source lock"
         );
@@ -100,15 +100,15 @@ fn source_lock_binds_the_current_cargo_lock() {
     ));
     assert!(SOURCE_LOCK.contains(&format!("cargo_lock_sha256 = \"{digest}\"")));
     assert!(SOURCE_LOCK.contains(&format!("sha256 = \"{flake_digest}\"")));
-    assert!(SOURCE_LOCK.contains("revision = \"05195328a9c6418704f72d8a9e490db2a7deac2f\""));
+    assert!(SOURCE_LOCK.contains("revision = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\""));
     assert!(SOURCE_LOCK.contains(
-        "[nix]\nmaterial = \"bound\"\nlib_revision = \"05195328a9c6418704f72d8a9e490db2a7deac2f\"\nsupported_systems = [\"aarch64-darwin\", \"x86_64-linux\"]\n"
+        "[nix]\nmaterial = \"bound\"\nlib_revision = \"9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1\"\nsupported_systems = [\"aarch64-darwin\", \"x86_64-linux\"]\n"
     ));
     assert!(SOURCE_LOCK.contains(
         "workspace_catalog_sha256 = \"424909855b2af1ffc8fa6bbfd5aa0e6d17642662c18212fef4660e71700fbfc8\""
     ));
     assert!(SOURCE_LOCK.contains(
-        "source_archive_sha256 = \"1d23a5a2422ec5eba7737741201523f5e7ebf51438cc5bd5dfe4355f3dc97017\""
+        "source_archive_sha256 = \"223c3ab375c89c306fc6aa99720aadc4c87adeb97054475e7f5a3e5d697d528a\""
     ));
     assert!(SOURCE_LOCK.ends_with(
         "[contract_versions]\nconfig = 1\nstate = 12\nadmin = 1\nstatus = 1\nprovider = 1\n"

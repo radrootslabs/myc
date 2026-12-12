@@ -8,7 +8,7 @@
     # that upstream fetch defect while preserving the same locked sources.
     crane.url = "github:ipetkov/crane/01bc1d404a51a0a07e9d8759cd50a7903e218c82";
     lib = {
-      url = "github:radrootslabs/lib/05195328a9c6418704f72d8a9e490db2a7deac2f";
+      url = "github:radrootslabs/lib/9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1";
       inputs.crane.follows = "crane";
     };
     nixpkgs.follows = "lib/nixpkgs";
@@ -131,7 +131,7 @@
             buildInfo = {
               serviceVersion = "0.1.0";
               serviceCommit = self.rev or "0000000000000000000000000000000000000000";
-              libRevision = "05195328a9c6418704f72d8a9e490db2a7deac2f";
+              libRevision = "9f6137b16d519f3fa5d3acbf40b6e4e79e4280a1";
               rustVersion = "1.99.0";
               target = "x86_64-unknown-linux-gnu";
               featureProfile = "service-host";

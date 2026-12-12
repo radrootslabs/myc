@@ -299,6 +299,12 @@ criteria = "network-parser-reviewed"
 delta = "0.29.1 -> 0.30.0"
 notes = "Reused exact published Lib 3af7814ea4f76f2cca3d33d4c2bd8a854f3fb78f source review for the identical registry version/checksum and same private native transport composition. Rand 0.10.1 is the reviewed baseline for a separately recorded 0.10.3 delta. Original use restrictions remain binding; this is not a second independent audit. Reviewed the complete published Rust release delta and manifest. Fixed-array key/signature constructors reject incorrect slice lengths before FFI; recovery IDs become a closed checked enum. Schnorr signing and verification now pass an explicit message slice length through the existing C backend, and the admitted Nostr path supplies a fixed 32-byte event digest. Secret Debug output remains hidden or an explicit feature-gated fingerprint, and removed no-context parsing paths no longer panic unconditionally. The resolved secp256k1-sys 0.10.1 source is unchanged. This automated delta review inherits the existing 0.29.1 network-parser exemption and does not claim a fresh C/cryptographic algorithm audit, arbitrary-message signing policy, or another platform's runtime qualification."
 
+[[audits.serde_json]]
+who = "Codex (automated single-owner source delta review)"
+criteria = "safe-to-deploy"
+delta = "1.0.149 -> 1.0.157"
+notes = "Compared both checksum-verified registry archives under Myc's existing 1.0.149 exemption. The locked producers still select alloc, default, float_roundtrip, raw_value, and std. The delta validates raw JSON and bounds nested raw decoding, preserves UTF-8 boundaries in key and input diagnostics, bounds display buffering, and rejects non-finite f32 conversions. The build script restricts new generated helpers to Cargo OUT_DIR. The selected float-roundtrip arithmetic retains its checked size computation. Selected dependency edges and license bytes match the baseline, and the Rust minimum moves from 1.68 to 1.71 within Myc's 1.99 toolchain. Myc adds no calls to the new unchecked constructor. Optional preserve_order, arbitrary_precision, and unbounded_depth are outside the selected graph."
+
 [[audits.sha2]]
 who = "Codex (automated single-owner source review)"
 criteria = "safe-to-deploy"
